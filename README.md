@@ -18,6 +18,8 @@ El análisis integra tres fuentes de información principales:
 | **`users_latam.csv`** | 4,000 | Información demográfica y contractual de los clientes. | `user_id`, `age`, `city`, `reg_date`, `plan`, `churn_date` |
 | **`usage.csv`** | 40,000 | Registro transaccional del consumo de servicios. | `id`, `user_id`, `type` (`call`/`text`), `date`, `duration`, `length` |
 
+Los archivos no se incluyen en el repositorio. En el notebook se cargan desde la ruta `/datasets/`.
+
 ---
 
 ## 🛠️ Metodología y Flujo de Trabajo
@@ -73,21 +75,23 @@ Se consolidó el historial transaccional de `usage.csv` a nivel de usuario (`use
 
 ---
 
-## 📊 Principales Hallazgos (Insights)
+## 📊 Principales hallazgos
 
-1. **Distribución de Planes:** El **64.88%** de la base de clientes está suscrita al plan **Básico** (2,595 usuarios), mientras que el **35.12%** pertenece al plan **Premium** (1,405 usuarios).
+- **Planes:** 64.88% de los clientes tiene plan Básico (2,595) y 35.12% Premium (1,405).
+- **Edad:** distribución uniforme entre 18 y 79 años (mediana 47). Segmentos: 50.5% Adultos, 30.6% Adultos Mayores y 19.0% Jóvenes.
+  - **Uso:** 73.6% uso medio, 19.4% bajo y 7.0% alto. El consumo es bajo y homogéneo (mediana de 5 mensajes y 4 llamadas por usuario).
+- **Ni la edad ni el plan explican el nivel de uso:** Básico y Premium consumen prácticamente lo mismo en llamadas y mensajes, y la proporción de planes es casi igual en los tres grupos de uso.
+- **Minutos de llamada sesgados a la derecha:** media de 23.3 frente a mediana de 19.8, con un máximo de 155.7 minutos.
+- **Riesgo de baja:** el segmento de **Alto uso** tiene la mayor tasa de churn (14.3% frente a ~11.5% del resto). La baja global es de 11.65%.
+- **Valor del plan Premium:** representa el 35% de la base pero aporta cerca del 53% del ingreso fijo.
 
+## 💡 Recomendaciones
 
-2. **Perfil Demográfico Homogéneo:** La edad de los usuarios se distribuye de manera uniforme entre los 18 y 79 años (mediana de 47 años), sin diferencias significativas entre los suscriptores de ambos planes.
-
-
-3. **Patrones de Consumo Similares:** El comportamiento de uso en mensajes (mediana de 5) y llamadas (mediana de 4) es prácticamente idéntico entre usuarios Básico y Premium, lo que sugiere que la elección del plan actual no está impulsada por el volumen de llamadas o SMS.
-
-
-4. **Detección de Outliers en Minutos:** La variable `cant_minutos_llamada` presenta un sesgo positivo (media de `23.32` min vs. mediana de `19.78` min, con máximos de hasta `155.69` min), evidenciando un segmento de usuarios intensivos (*heavy users*) en voz.
-
-
-5. **Anomalías de Registro Detectadas:** Se aislaron 28 registros cruzados en `usage.csv` (mensajes con duración fija de `120` y llamadas con longitud fija de `1490`) identificados como posibles errores de captura del sistema.
+1. **Justificar Premium con datos de consumo de GB**, ya que en llamadas y mensajes no se diferencia de Básico.
+2. **Evaluar un plan de entrada más económico**, dado que incluso los clientes más activos usan una fracción de lo incluido.
+3. **Programa de retención para clientes de Alto uso**, el segmento con mayor tasa de baja.
+4. **Campañas de actualización a Premium dirigidas a Adultos (30–59 años)**, la mitad de la base.
+5. **Mejorar la captura de datos en origen**, incluyendo el consumo de datos móviles (GB), ausente en este análisis.
 
 
 
@@ -130,13 +134,4 @@ pip install pandas numpy matplotlib seaborn jupyter
 ```bash
 jupyter notebook analisis_connectatel.ipynb
 
-```
 
-
-
----
-
-### 💡 Recomendaciones de Mejora Adicionales
-
-* **Completa la celda vacía del Paso 2.2:** En tu notebook dejaste una celda de comentario al final de la sección 2.2 (`Valores inválidos o sentinels`) sin responder, aunque ya habías puesto el análisis debajo de cada código. Puedes copiar un breve resumen allí para que el notebook quede 100% completo.
-* **Agrega una carpeta `/images`:** Exporta 1 o 2 de tus histogramas (como el de edad o minutos de llamada) y enlázalos en la sección de *Hallazgos* del `README.md`; los reclutadores valoran mucho ver gráficos directamente en la portada del proyecto.
