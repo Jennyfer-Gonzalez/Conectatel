@@ -1,7 +1,3 @@
-Aquí tienes una propuesta completa y estructurada para el archivo `README.md` de tu repositorio, redactada con un enfoque profesional de **Data Analytics** para destacar tanto tu proceso técnico de limpieza (Data Wrangling) como los hallazgos del análisis exploratorio (EDA).
-
----
-
 # 📱 Análisis Exploratorio de Clientes — ConnectaTel
 
 ## 📋 Descripción del Proyecto
