@@ -76,7 +76,7 @@ Se consolidó el historial transaccional de `usage.csv` a nivel de usuario (`use
 ---
 
 ## 📊 Principales hallazgos
-- **Planes:** 64.88% de los clientes tiene plan Básico (2,595) y 35.12% Premium (1,405).
+- **Plan:** 64.88% de los clientes tiene plan Básico (2,595) y 35.12% Premium (1,405).
 - **Edad:** distribución uniforme entre 18 y 79 años (mediana 47). Segmentos: 50.5% Adultos, 30.6% Adultos Mayores y 19.0% Jóvenes.
 - **Uso:** 73.6% uso medio, 19.4% bajo y 7.0% alto. El consumo es bajo y homogéneo (mediana de 5 mensajes y 4 llamadas por usuario).
 - **Ni la edad ni el plan explican el nivel de uso:** Básico y Premium consumen prácticamente lo mismo en llamadas y mensajes, y la proporción de planes es casi igual en los tres grupos de uso.
